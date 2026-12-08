@@ -35,7 +35,25 @@ these fixes:
 5. Operation IDs lose their ``_v1`` segment (``get_v1_health`` becomes
    ``get_health``), so the generated methods read ``getHealth()``.
 
-6. Error responses (4xx) have an example but no schema, so every error decodes
+6. Outputs that report a ``datum_type`` also carry ``inline_datum`` (CBOR
+   hex) when called with ``cbor=true``, but no example shows it. It is added
+   as a nullable string wherever ``datum_type`` appears.
+
+7. ``lovelace`` and asset quantities in output values are ledger ``uint64``
+   amounts, which overflow ``Int`` above 2^63-1. They point at
+   ``LedgerUInt64``, overridden to ``Swift.UInt64``.
+
+8. Fields the examples did not show, confirmed against live responses:
+   ``cost_models`` (with ``costModels=true``) on protocol parameters, as
+   ledger-ordered ``PlutusV1``/``PlutusV2``/``PlutusV3`` lists;
+   ``script_hash`` beside ``datum_type`` on every output; and ``ipv4``,
+   ``ipv6`` and ``dns_srv`` on pool relays, which the example shows only as
+   ``dns`` and ``port``.
+
+9. The ``fromSlot`` paging cursor is a string (``slot.txIndex.output``, as
+   ``pagination.next_cursor`` returns it), not an integer.
+
+10. Error responses (4xx) have an example but no schema, so every error decodes
    as an untyped body. They point at a shared ``ErrorResponse`` schema
    (``{"success": false, "error": "..."}``).
 
@@ -63,6 +81,10 @@ COMPONENT_SCHEMAS = {
             "Free-form JSON from the ledger (datum, redeemer, metadata, native "
             "script). Decoded as LedgerJSON, with numbers kept exact."
         ),
+    },
+    "LedgerUInt64": {
+        "type": "integer",
+        "description": "An unsigned ledger amount (0...2^64-1). Decoded as Swift.UInt64.",
     },
     "ErrorResponse": {
         "type": "object",
@@ -187,6 +209,93 @@ def fix_null_examples(node, count: list[int]) -> None:
             fix_null_examples(value, count)
 
 
+LEDGER_UINT64 = {"$ref": "#/components/schemas/LedgerUInt64"}
+
+
+def fix_outputs(node, counts: dict) -> None:
+    """Add `inline_datum` beside `datum_type`; make output amounts exact."""
+    if isinstance(node, dict):
+        props = node.get("properties")
+        if isinstance(props, dict):
+            if "datum_type" in props and "inline_datum" not in props:
+                props["inline_datum"] = {
+                    "type": ["string", "null"],
+                    "description": "The inline datum as CBOR hex, with cbor=true.",
+                }
+                counts["inline datums"] += 1
+            for name, schema in props.items():
+                if name == "lovelace" and schema.get("type") == "integer":
+                    props[name] = dict(LEDGER_UINT64)
+                    counts["exact amounts"] += 1
+                elif name == "assets":
+                    counts["exact amounts"] += exact_asset_map(schema)
+        for value in node.values():
+            fix_outputs(value, counts)
+    elif isinstance(node, list):
+        for value in node:
+            fix_outputs(value, counts)
+
+
+def exact_asset_map(schema: dict) -> int:
+    """`assets` maps unit -> quantity, or policy -> name -> quantity."""
+    inner = schema.get("additionalProperties")
+    if not isinstance(inner, dict):
+        return 0
+    if inner.get("type") == "integer":
+        schema["additionalProperties"] = dict(LEDGER_UINT64)
+        return 1
+    return exact_asset_map(inner)
+
+
+COST_MODELS = {
+    "type": ["object", "null"],
+    "description": "Ledger-ordered Plutus cost models, with costModels=true.",
+    "properties": {
+        lang: {"type": "array", "items": {"type": "integer", "format": "int64"}}
+        for lang in ("PlutusV1", "PlutusV2", "PlutusV3")
+    },
+}
+NULLABLE_STRING = {"type": ["string", "null"]}
+
+
+def add_unshown_fields(doc: dict) -> dict:
+    counts = {"cost models": 0, "script hashes": 0, "relay fields": 0, "cursors": 0}
+    for path in ("/v1/epochs/latest/parameters", "/v1/epochs/{number}/parameters"):
+        data = success_data(doc, path)
+        params = data["properties"]["parameters"]["properties"]
+        params.setdefault("cost_models", COST_MODELS)
+        counts["cost models"] += 1
+
+    def walk(node):
+        if isinstance(node, dict):
+            props = node.get("properties")
+            if isinstance(props, dict):
+                if "datum_type" in props and "script_hash" not in props:
+                    props["script_hash"] = dict(NULLABLE_STRING)
+                    counts["script hashes"] += 1
+                if set(props) == {"dns", "port"}:
+                    for name in ("ipv4", "ipv6", "dns_srv"):
+                        props[name] = dict(NULLABLE_STRING)
+                    props["dns"] = dict(NULLABLE_STRING)
+                    counts["relay fields"] += 1
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk(doc["paths"])
+    for item in doc["paths"].values():
+        for op in item.values():
+            for param in op.get("parameters") or []:
+                if param["name"] == "fromSlot":
+                    param["schema"] = {"type": "string"}
+                    counts["cursors"] += 1
+    if not counts["relay fields"]:
+        fail("no pool relay schema found")
+    return counts
+
+
 def rename_operations(doc: dict) -> int:
     """`get_v1_blocks_latest` -> `get_blocks_latest`, so the method is `getBlocksLatest`."""
     seen: set[str] = set()
@@ -227,13 +336,17 @@ def main() -> None:
     fix_maps(doc["paths"], maps)
     nulls = [0]
     fix_null_examples(doc["paths"], nulls)
+    outputs = {"inline datums": 0, "exact amounts": 0}
+    fix_outputs(doc["paths"], outputs)
+    unshown = add_unshown_fields(doc)
     errors = fix_errors(doc)
     doc.setdefault("components", {}).setdefault("schemas", {}).update(COMPONENT_SCHEMAS)
 
     target.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
     print(
         f"{len(doc['paths'])} paths; {free_form} free-form JSON, {maps[0]} maps, "
-        f"{nulls[0]} null-example types, {errors} error schemas -> {target.relative_to(ROOT)}"
+        f"{nulls[0]} null-example types, {outputs['inline datums']} inline datums, "
+        f"{outputs['exact amounts']} exact amounts, {unshown}, {errors} error schemas -> {target.relative_to(ROOT)}"
     )
 
 

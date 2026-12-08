@@ -12,3 +12,4 @@ additionalFileComments:
 typeOverrides:
   schemas:
     LedgerJSON: SwiftIagonInsightAPI.LedgerJSON
+    LedgerUInt64: Swift.UInt64

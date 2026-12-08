@@ -2794,6 +2794,36 @@
                             },
                             "treasury_growth_rate": {
                               "type": "number"
+                            },
+                            "cost_models": {
+                              "type": [
+                                "object",
+                                "null"
+                              ],
+                              "description": "Ledger-ordered Plutus cost models, with costModels=true.",
+                              "properties": {
+                                "PlutusV1": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  }
+                                },
+                                "PlutusV2": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  }
+                                },
+                                "PlutusV3": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  }
+                                }
+                              }
                             }
                           }
                         }
@@ -3332,6 +3362,36 @@
                             },
                             "treasury_growth_rate": {
                               "type": "number"
+                            },
+                            "cost_models": {
+                              "type": [
+                                "object",
+                                "null"
+                              ],
+                              "description": "Ledger-ordered Plutus cost models, with costModels=true.",
+                              "properties": {
+                                "PlutusV1": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  }
+                                },
+                                "PlutusV2": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  }
+                                },
+                                "PlutusV3": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  }
+                                }
+                              }
                             }
                           }
                         }
@@ -4124,12 +4184,12 @@
                             "type": "object",
                             "properties": {
                               "lovelace": {
-                                "type": "integer"
+                                "$ref": "#/components/schemas/LedgerUInt64"
                               },
                               "assets": {
                                 "type": "object",
                                 "additionalProperties": {
-                                  "type": "integer"
+                                  "$ref": "#/components/schemas/LedgerUInt64"
                                 }
                               }
                             }
@@ -4171,6 +4231,13 @@
                                 "type": "integer"
                               }
                             }
+                          },
+                          "inline_datum": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "The inline datum as CBOR hex, with cbor=true."
                           }
                         }
                       }
@@ -4468,12 +4535,12 @@
                             "type": "object",
                             "properties": {
                               "lovelace": {
-                                "type": "integer"
+                                "$ref": "#/components/schemas/LedgerUInt64"
                               },
                               "assets": {
                                 "type": "object",
                                 "additionalProperties": {
-                                  "type": "integer"
+                                  "$ref": "#/components/schemas/LedgerUInt64"
                                 }
                               }
                             }
@@ -4515,6 +4582,13 @@
                                 "type": "integer"
                               }
                             }
+                          },
+                          "inline_datum": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "The inline datum as CBOR hex, with cbor=true."
                           }
                         }
                       }
@@ -4812,12 +4886,12 @@
                             "type": "object",
                             "properties": {
                               "lovelace": {
-                                "type": "integer"
+                                "$ref": "#/components/schemas/LedgerUInt64"
                               },
                               "assets": {
                                 "type": "object",
                                 "additionalProperties": {
-                                  "type": "integer"
+                                  "$ref": "#/components/schemas/LedgerUInt64"
                                 }
                               }
                             }
@@ -4859,6 +4933,13 @@
                                 "type": "integer"
                               }
                             }
+                          },
+                          "inline_datum": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "The inline datum as CBOR hex, with cbor=true."
                           }
                         }
                       }
@@ -5155,12 +5236,12 @@
                             "type": "object",
                             "properties": {
                               "lovelace": {
-                                "type": "integer"
+                                "$ref": "#/components/schemas/LedgerUInt64"
                               },
                               "assets": {
                                 "type": "object",
                                 "additionalProperties": {
-                                  "type": "integer"
+                                  "$ref": "#/components/schemas/LedgerUInt64"
                                 }
                               }
                             }
@@ -5202,6 +5283,13 @@
                                 "type": "integer"
                               }
                             }
+                          },
+                          "inline_datum": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "The inline datum as CBOR hex, with cbor=true."
                           }
                         }
                       }
@@ -5460,12 +5548,12 @@
                       "type": "object",
                       "properties": {
                         "lovelace": {
-                          "type": "integer"
+                          "$ref": "#/components/schemas/LedgerUInt64"
                         },
                         "assets": {
                           "type": "object",
                           "additionalProperties": {
-                            "type": "integer"
+                            "$ref": "#/components/schemas/LedgerUInt64"
                           }
                         }
                       }
@@ -5619,12 +5707,12 @@
                       "type": "object",
                       "properties": {
                         "lovelace": {
-                          "type": "integer"
+                          "$ref": "#/components/schemas/LedgerUInt64"
                         },
                         "assets": {
                           "type": "object",
                           "additionalProperties": {
-                            "type": "integer"
+                            "$ref": "#/components/schemas/LedgerUInt64"
                           }
                         }
                       }
@@ -5778,12 +5866,12 @@
                       "type": "object",
                       "properties": {
                         "lovelace": {
-                          "type": "integer"
+                          "$ref": "#/components/schemas/LedgerUInt64"
                         },
                         "assets": {
                           "type": "object",
                           "additionalProperties": {
-                            "type": "integer"
+                            "$ref": "#/components/schemas/LedgerUInt64"
                           }
                         }
                       }
@@ -5952,7 +6040,7 @@
             "in": "query",
             "description": "Start at this slot in sort order. Pass pagination.next_cursor for the next page",
             "schema": {
-              "type": "integer"
+              "type": "string"
             }
           },
           {
@@ -6027,12 +6115,12 @@
                                   "type": "object",
                                   "properties": {
                                     "lovelace": {
-                                      "type": "integer"
+                                      "$ref": "#/components/schemas/LedgerUInt64"
                                     },
                                     "assets": {
                                       "type": "object",
                                       "additionalProperties": {
-                                        "type": "integer"
+                                        "$ref": "#/components/schemas/LedgerUInt64"
                                       }
                                     }
                                   }
@@ -6055,12 +6143,12 @@
                                   "type": "object",
                                   "properties": {
                                     "lovelace": {
-                                      "type": "integer"
+                                      "$ref": "#/components/schemas/LedgerUInt64"
                                     },
                                     "assets": {
                                       "type": "object",
                                       "additionalProperties": {
-                                        "type": "integer"
+                                        "$ref": "#/components/schemas/LedgerUInt64"
                                       }
                                     }
                                   }
@@ -6072,6 +6160,19 @@
                                   ]
                                 },
                                 "datum_type": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "inline_datum": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "The inline datum as CBOR hex, with cbor=true."
+                                },
+                                "script_hash": {
                                   "type": [
                                     "string",
                                     "null"
@@ -6374,7 +6475,7 @@
             "in": "query",
             "description": "Start at this slot in sort order. Pass pagination.next_cursor for the next page",
             "schema": {
-              "type": "integer"
+              "type": "string"
             }
           },
           {
@@ -6432,12 +6533,12 @@
                             "type": "object",
                             "properties": {
                               "lovelace": {
-                                "type": "integer"
+                                "$ref": "#/components/schemas/LedgerUInt64"
                               },
                               "assets": {
                                 "type": "object",
                                 "additionalProperties": {
-                                  "type": "integer"
+                                  "$ref": "#/components/schemas/LedgerUInt64"
                                 }
                               }
                             }
@@ -6493,6 +6594,13 @@
                                 "type": "integer"
                               }
                             }
+                          },
+                          "inline_datum": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "The inline datum as CBOR hex, with cbor=true."
                           }
                         }
                       }
@@ -6744,7 +6852,7 @@
             "in": "query",
             "description": "Start at this slot in sort order. Pass pagination.next_cursor for the next page",
             "schema": {
-              "type": "integer"
+              "type": "string"
             }
           }
         ],
@@ -7032,12 +7140,12 @@
                                 "type": "object",
                                 "properties": {
                                   "lovelace": {
-                                    "type": "integer"
+                                    "$ref": "#/components/schemas/LedgerUInt64"
                                   },
                                   "assets": {
                                     "type": "object",
                                     "additionalProperties": {
-                                      "type": "integer"
+                                      "$ref": "#/components/schemas/LedgerUInt64"
                                     }
                                   }
                                 }
@@ -7060,12 +7168,12 @@
                                 "type": "object",
                                 "properties": {
                                   "lovelace": {
-                                    "type": "integer"
+                                    "$ref": "#/components/schemas/LedgerUInt64"
                                   },
                                   "assets": {
                                     "type": "object",
                                     "additionalProperties": {
-                                      "type": "integer"
+                                      "$ref": "#/components/schemas/LedgerUInt64"
                                     }
                                   }
                                 }
@@ -7077,6 +7185,19 @@
                                 ]
                               },
                               "datum_type": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "inline_datum": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "The inline datum as CBOR hex, with cbor=true."
+                              },
+                              "script_hash": {
                                 "type": [
                                   "string",
                                   "null"
@@ -7657,12 +7778,12 @@
                                 "type": "object",
                                 "properties": {
                                   "lovelace": {
-                                    "type": "integer"
+                                    "$ref": "#/components/schemas/LedgerUInt64"
                                   },
                                   "assets": {
                                     "type": "object",
                                     "additionalProperties": {
-                                      "type": "integer"
+                                      "$ref": "#/components/schemas/LedgerUInt64"
                                     }
                                   }
                                 }
@@ -7685,12 +7806,12 @@
                                 "type": "object",
                                 "properties": {
                                   "lovelace": {
-                                    "type": "integer"
+                                    "$ref": "#/components/schemas/LedgerUInt64"
                                   },
                                   "assets": {
                                     "type": "object",
                                     "additionalProperties": {
-                                      "type": "integer"
+                                      "$ref": "#/components/schemas/LedgerUInt64"
                                     }
                                   }
                                 }
@@ -7702,6 +7823,19 @@
                                 ]
                               },
                               "datum_type": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "inline_datum": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "The inline datum as CBOR hex, with cbor=true."
+                              },
+                              "script_hash": {
                                 "type": [
                                   "string",
                                   "null"
@@ -12683,10 +12817,31 @@
                             "type": "object",
                             "properties": {
                               "dns": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "port": {
                                 "type": "integer"
+                              },
+                              "ipv4": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "ipv6": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "dns_srv": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               }
                             }
                           }
@@ -13051,10 +13206,31 @@
                         "type": "object",
                         "properties": {
                           "dns": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "port": {
                             "type": "integer"
+                          },
+                          "ipv4": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "ipv6": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "dns_srv": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           }
                         }
                       }
@@ -16325,12 +16501,12 @@
                             "type": "object",
                             "properties": {
                               "lovelace": {
-                                "type": "integer"
+                                "$ref": "#/components/schemas/LedgerUInt64"
                               },
                               "assets": {
                                 "type": "object",
                                 "additionalProperties": {
-                                  "type": "integer"
+                                  "$ref": "#/components/schemas/LedgerUInt64"
                                 }
                               }
                             }
@@ -16369,6 +16545,13 @@
                                 "type": "integer"
                               }
                             }
+                          },
+                          "inline_datum": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "The inline datum as CBOR hex, with cbor=true."
                           }
                         }
                       }
@@ -16652,7 +16835,7 @@
                             "type": "object",
                             "properties": {
                               "lovelace": {
-                                "type": "integer"
+                                "$ref": "#/components/schemas/LedgerUInt64"
                               }
                             }
                           },
@@ -17319,6 +17502,10 @@
     "schemas": {
       "LedgerJSON": {
         "description": "Free-form JSON from the ledger (datum, redeemer, metadata, native script). Decoded as LedgerJSON, with numbers kept exact."
+      },
+      "LedgerUInt64": {
+        "type": "integer",
+        "description": "An unsigned ledger amount (0...2^64-1). Decoded as Swift.UInt64."
       },
       "ErrorResponse": {
         "type": "object",
