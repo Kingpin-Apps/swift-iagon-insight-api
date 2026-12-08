@@ -1,3 +1,9 @@
+## 0.3.0 (2026-12-08)
+
+### Feat
+
+- serve the preview network
+
 ## 0.2.0 (2026-12-07)
 
 ### Feat
