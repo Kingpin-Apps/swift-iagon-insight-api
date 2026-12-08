@@ -1,0 +1,14 @@
+generate:
+  - types
+  - client
+accessModifier: public
+namingStrategy: idiomatic
+additionalFileComments:
+  - "swift-format-ignore-file"
+  - "swiftlint:disable all"
+# openapi.json is built from scripts/upstream-openapi.json by
+# scripts/fix-openapi.py (`just fix-spec`). It keeps only the native Insight
+# API (/v1) and points free-form ledger JSON at the LedgerJSON schema.
+typeOverrides:
+  schemas:
+    LedgerJSON: SwiftIagonInsightAPI.LedgerJSON
