@@ -8,6 +8,7 @@ struct ConfigurationTests {
     func networkURLs() throws {
         #expect(try Network.mainnet.url().absoluteString == "https://mainnet.insight.iagon.com")
         #expect(try Network.preprod.url().absoluteString == "https://preprod.insight.iagon.com")
+        #expect(try Network.preview.url().absoluteString == "https://preview.insight.iagon.com")
     }
 
     @Test("An explicit key is used")

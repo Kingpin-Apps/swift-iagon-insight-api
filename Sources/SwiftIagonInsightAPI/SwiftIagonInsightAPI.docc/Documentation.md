@@ -21,11 +21,11 @@ let tip = try await api.client.getBlocksLatest().ok.body.json
 print(tip.data?.blockNo ?? 0)
 ```
 
-Iagon serves ``Network/mainnet`` and ``Network/preprod``. It does not serve preview.
+Iagon serves ``Network/mainnet``, ``Network/preprod`` and ``Network/preview``.
 
 The API key is sent as a bearer token. It comes from the `apiKey` argument or the
 `IAGON_API_KEY` environment variable (``IagonInsight/defaultEnvironmentVariable``). One key
-works on both networks.
+works on all three networks.
 
 Free-form ledger JSON (datums, redeemers, metadata, native scripts) decodes as ``LedgerJSON``,
 which keeps numbers exact.

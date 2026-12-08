@@ -26,7 +26,7 @@ To use Iagon through the `ChainContext` protocol (UTxOs, protocol parameters, su
 
 ## Authentication
 
-Every request sends the key as `Authorization: Bearer <key>`. One key works on both networks.
+Every request sends the key as `Authorization: Bearer <key>`. One key works on every network.
 
 The key comes from the `apiKey` argument. If you leave it out, the client reads the `IAGON_API_KEY` environment variable. To read a different variable, pass `environmentVariable:`. To turn the lookup off, pass `environmentVariable: nil`.
 
@@ -38,8 +38,9 @@ If no key is found, the initialiser throws `IagonInsightError.missingAPIKey` bef
 |---|---|
 | `.mainnet` | `https://mainnet.insight.iagon.com` |
 | `.preprod` | `https://preprod.insight.iagon.com` |
+| `.preview` | `https://preview.insight.iagon.com` |
 
-Iagon does not serve preview. To use another server, pass `basePath:`.
+One key works on all three. To use another server, pass `basePath:`.
 
 ## Quick Start
 
@@ -142,7 +143,7 @@ Network failures come through as errors from the transport (`URLSession`).
 
 ```bash
 just test       # offline unit tests
-just live-test  # read-only tests against mainnet
+just live-test  # read-only tests against mainnet and preview
 ```
 
 `just live-test` runs:
@@ -172,7 +173,7 @@ To refresh it, save Iagon's latest document as `scripts/upstream-openapi.json`, 
 
 - Iagon's schemas come from example responses, not a formal description. A field whose example was missing or `null` can have a type that is wrong in some responses. The live sweep tests check the busiest routes against real mainnet data. Other routes have not been checked against live data.
 - The `spent_by` shape on address outputs (`tx_hash` and `slot_no`) comes from the spec example. It has not been seen live.
-- Preprod is not covered by the live tests.
+- Preprod is not covered by the live tests. On preview they read only the tip, the protocol parameters and one address's UTxOs.
 - There is no route for one governance proposal by id, no votes route per proposal, and no constitutional committee route. Votes are listed per DRep and per pool only.
 - DRep and pool stake are served one DRep or one pool at a time. There is no route for a whole stake distribution.
 - The DRep route gives an anchor URL but no anchor hash.

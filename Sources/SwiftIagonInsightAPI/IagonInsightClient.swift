@@ -6,12 +6,14 @@ import HTTPTypes
 /// A Cardano network served by Iagon Insight.
 ///
 /// Each case maps to a server URL declared in the Iagon Insight OpenAPI document.
-/// Iagon does not serve the preview network.
+/// One API key works on every network.
 public enum Network: Sendable, CaseIterable {
     /// The Cardano mainnet (`https://mainnet.insight.iagon.com`).
     case mainnet
     /// The Cardano pre-production testnet (`https://preprod.insight.iagon.com`).
     case preprod
+    /// The Cardano preview testnet (`https://preview.insight.iagon.com`).
+    case preview
 
     /// Returns the base URL for this network as declared in the OpenAPI document.
     /// - Throws: An error if the URL cannot be constructed from the generated spec.
@@ -21,6 +23,8 @@ public enum Network: Sendable, CaseIterable {
                 return try Servers.Server1.url()
             case .preprod:
                 return try Servers.Server2.url()
+            case .preview:
+                return try Servers.Server3.url()
         }
     }
 }

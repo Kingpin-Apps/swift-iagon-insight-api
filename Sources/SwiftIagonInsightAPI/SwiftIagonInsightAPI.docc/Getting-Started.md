@@ -18,8 +18,8 @@ The package needs Swift 6.0 or later, on iOS 14, macOS 13, watchOS 7 or tvOS 14.
 
 ### Give It a Key
 
-Every request sends the key as `Authorization: Bearer <key>`. One key works on mainnet and
-preprod.
+Every request sends the key as `Authorization: Bearer <key>`. One key works on mainnet,
+preprod and preview.
 
 ``IagonInsight/init(network:apiKey:basePath:environmentVariable:client:)`` takes the key from
 `apiKey`. If you leave it out, it reads `IAGON_API_KEY`. Pass `environmentVariable:` to read a

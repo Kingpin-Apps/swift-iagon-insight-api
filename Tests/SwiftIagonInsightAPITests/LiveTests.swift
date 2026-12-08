@@ -81,3 +81,27 @@ struct LiveMainnetSweepTests {
         _ = try await api.client.getGovernanceProposals(query: .init(limit: 10)).ok.body.json
     }
 }
+
+/// Preview is served too, with the same key.
+@Suite("Live preview", .enabled(if: Live.isEnabled))
+struct LivePreviewTests {
+    let api = try! IagonInsight(network: .preview)
+
+    /// A preview wallet that holds test ada.
+    static let fundedAddress =
+        "addr_test1qr8frtqv805mpvnpq0pqunpk4jqgapp5rp9slj899n7tkwvvf509ychrk8j0tjsazxgpmq8ytaz63nyt7qjlp3mrcn3sk7a5tm"
+
+    @Test("Tip, protocol parameters and a funded address")
+    func preview() async throws {
+        #expect(try await api.client.getHealth().ok.body.json.success == true)
+        let block = try #require(try await api.client.getBlocksLatest().ok.body.json.data)
+        #expect((block.blockNo ?? 0) > 1_000_000)
+        _ = try await api.client.getEpochsLatestParameters().ok.body.json
+        let utxos = try #require(
+            try await api.client.getUtxosAddressAddress(
+                path: .init(address: Self.fundedAddress), query: .init(limit: 10)
+            ).ok.body.json.data
+        )
+        #expect(!utxos.isEmpty)
+    }
+}

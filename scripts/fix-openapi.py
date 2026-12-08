@@ -57,6 +57,11 @@ these fixes:
    as an untyped body. They point at a shared ``ErrorResponse`` schema
    (``{"success": false, "error": "..."}``).
 
+11. The published document lists mainnet and preprod servers only. Iagon
+   also serves preview at ``https://preview.insight.iagon.com`` (its
+   dashboard guide lists all three, and one key works on each), so the
+   preview server is added after the other two.
+
 The script fails loudly if a fix no longer finds its target, so a changed
 upstream document shows up when it is refreshed.
 """
@@ -324,12 +329,21 @@ def fix_errors(doc: dict) -> int:
     return count
 
 
+def add_preview_server(doc: dict) -> None:
+    servers = doc.get("servers") or []
+    urls = [server.get("url") for server in servers]
+    if urls != ["https://mainnet.insight.iagon.com", "https://preprod.insight.iagon.com"]:
+        fail(f"servers changed upstream: {urls}")
+    servers.append({"url": "https://preview.insight.iagon.com", "description": "Preview"})
+
+
 def main() -> None:
     source = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_IN
     target = Path(sys.argv[2]) if len(sys.argv) > 2 else DEFAULT_OUT
     doc = json.loads(source.read_text())
 
     keep_v1(doc)
+    add_preview_server(doc)
     rename_operations(doc)
     free_form = fix_free_form(doc)
     maps = [0]
