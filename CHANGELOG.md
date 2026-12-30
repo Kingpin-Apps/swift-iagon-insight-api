@@ -1,3 +1,9 @@
+## 0.4.0 (2026-12-30)
+
+### Fix
+
+- guard the transport and mark inexact ledger numbers
+
 ## 0.3.0 (2026-12-08)
 
 ### Feat
