@@ -87,7 +87,7 @@ let sent = try await api.client.postTxSubmit(body: .json(.init(tx: signedCBORHex
 print(sent.data?.txHash ?? "")
 ```
 
-Free-form ledger JSON (datums, redeemers, transaction metadata and native scripts) decodes as `LedgerJSON`, which keeps integers exact. Lovelace amounts and cost models decode as exact integers too.
+Free-form ledger JSON (datums, redeemers, transaction metadata and native scripts) decodes as `LedgerJSON`. `LedgerJSON` holds every integer up to 38 digits, and up to 2^128 − 1, exactly. A longer one becomes `.inexactNumber`, which refuses to encode. Read the CBOR form of the value when you need all its digits. Lovelace amounts and cost models decode as exact integers too.
 
 ## Paging
 
@@ -138,6 +138,18 @@ Every 4xx body decodes as `ErrorResponse` (`success: false` and an `error` messa
 | 429 | Rate limit or daily credit limit reached; wait for the `Retry-After` time |
 
 Network failures come through as errors from the transport (`URLSession`).
+
+## Untrusted Answers and Redirects
+
+The default client sends requests through `GuardedTransport`. It:
+
+- follows a redirect only on the same scheme, host and port, so your API key never reaches another server
+- keeps no cache on disk or in memory
+- throws for JSON nested more than 128 levels deep, which could otherwise exhaust the stack
+- drops repeated `Content-Type` parameters, which would otherwise stop the process
+- throws for a path value of `.` or `..`, which would change the route
+
+A `Client` you build yourself does not get this by default. Give it `GuardedTransport()`, or `GuardedTransport(wrapping: yourTransport)` (your own transport then decides about redirects and caching).
 
 ## Testing
 

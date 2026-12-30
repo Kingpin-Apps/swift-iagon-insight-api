@@ -129,7 +129,7 @@ public struct IagonInsight: Sendable {
 
         self.client = client ?? Client(
             serverURL: serverURL,
-            transport: URLSessionTransport(),
+            transport: GuardedTransport(),
             middlewares: [AuthenticationMiddleware(apiKey: self.apiKey)]
         )
     }
